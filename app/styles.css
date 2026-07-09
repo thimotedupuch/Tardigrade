@@ -1,0 +1,399 @@
+:root {
+  color-scheme: dark;
+  --bg: #141414;
+  --panel: #202124;
+  --panel-strong: #2b2d31;
+  --text: #f5f3ee;
+  --muted: #a7aba8;
+  --line: #3a3d40;
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --radius: 8px;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+.file-button span {
+  min-height: 2.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #27292d;
+  color: var(--text);
+  padding: 0.6rem 0.85rem;
+  cursor: pointer;
+}
+
+button:hover,
+.file-button:hover span {
+  border-color: var(--accent);
+}
+
+button:focus-visible,
+.file-button input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.topbar {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: #191a1d;
+}
+
+.brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #03131d;
+  font-weight: 800;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.05rem;
+  letter-spacing: 0;
+}
+
+.brand p {
+  max-width: min(54vw, 720px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.file-button input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.presenter-layout {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 28vw);
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.side-rail {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(220px, 0.95fr) auto minmax(220px, 0.85fr);
+  gap: 1rem;
+}
+
+.stage-panel,
+.control-panel,
+.dispatch-panel {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.stage-panel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+}
+
+.stage-panel header,
+.dispatch-panel header {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.stage-panel strong {
+  color: var(--text);
+}
+
+pdf-page {
+  min-width: 0;
+  min-height: 0;
+  display: block;
+}
+
+.pdf-page {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  background: #111214;
+}
+
+canvas {
+  max-width: 100%;
+  max-height: 100%;
+  background: white;
+  box-shadow: 0 18px 42px rgb(0 0 0 / 0.32);
+}
+
+.empty-state {
+  color: var(--muted);
+  text-align: center;
+  padding: 1rem;
+}
+
+.control-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  padding: 0.8rem;
+}
+
+.timer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.timer span {
+  color: var(--muted);
+}
+
+.timer strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 2rem;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.dispatch-panel {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 0.7rem;
+  padding-bottom: 0.8rem;
+  overflow: hidden;
+}
+
+.dispatch-panel header {
+  margin-bottom: 0.1rem;
+}
+
+.role-palette,
+.screen-grid {
+  display: grid;
+  gap: 0.55rem;
+  padding-inline: 0.8rem;
+}
+
+.role-palette {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.role-chip {
+  font-weight: 700;
+}
+
+.presenter-chip {
+  border-color: #22c55e;
+}
+
+.audience-chip {
+  border-color: #f97316;
+}
+
+.screen-grid {
+  min-height: 0;
+  overflow: auto;
+}
+
+.screen-target {
+  width: 100%;
+  min-height: 92px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
+  gap: 0.25rem;
+  text-align: left;
+  background: #181a1d;
+}
+
+.screen-target strong,
+.screen-target small {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.screen-target small {
+  color: var(--accent);
+}
+
+.apply-dispatch {
+  margin-inline: 0.8rem;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #03131d;
+  font-weight: 800;
+}
+
+.dispatch-status {
+  min-height: 1.2rem;
+  padding-inline: 0.8rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.audience-layout {
+  position: relative;
+  min-height: 0;
+  display: none;
+  background: #000;
+}
+
+.audience-layout .pdf-page {
+  background: #000;
+}
+
+.audience-layout canvas {
+  box-shadow: none;
+}
+
+body[data-view="audience"] .topbar,
+body[data-view="audience"] [data-presenter-view] {
+  display: none;
+}
+
+body[data-view="audience"] .app-shell {
+  grid-template-rows: 1fr;
+}
+
+body[data-view="audience"] .audience-layout {
+  display: grid;
+}
+
+body[data-view="presenter"] [data-audience-view] {
+  display: none;
+}
+
+@media (max-width: 1050px) {
+  .presenter-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-rail {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr);
+    grid-template-rows: auto minmax(220px, 1fr);
+  }
+
+  .next-slide {
+    min-height: 260px;
+  }
+
+  .control-panel {
+    align-self: start;
+  }
+
+  .dispatch-panel {
+    grid-column: 1 / -1;
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .actions button,
+  .file-button,
+  .file-button span {
+    flex: 1 1 140px;
+    text-align: center;
+  }
+
+  .presenter-layout {
+    padding: 0.7rem;
+  }
+
+  .primary-slide {
+    min-height: 48vh;
+  }
+
+  .side-rail {
+    grid-template-columns: 1fr;
+  }
+
+  .button-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

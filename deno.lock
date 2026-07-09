@@ -1,0 +1,6 @@
+{
+  "version": "5",
+  "remote": {
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.54/build/pdf.mjs": "f23c8fecac9f573f7112951349452c9f3180ad68244171551ef5842f4f349acb"
+  }
+}

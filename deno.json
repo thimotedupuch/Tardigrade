@@ -1,0 +1,21 @@
+{
+  "tasks": {
+    "dev": "deno run --allow-read --allow-net --allow-env=DENO_SERVE_ADDRESS main.ts",
+    "desktop": "deno desktop --hmr --allow-read --allow-net --allow-env=DENO_SERVE_ADDRESS main.ts",
+    "check": "deno check main.ts app/main.js",
+    "fmt": "deno fmt"
+  },
+  "compilerOptions": {
+    "lib": ["deno.window", "dom", "dom.iterable"]
+  },
+  "desktop": {
+    "app": {
+      "name": "Tardigrade",
+      "identifier": "org.tardigrade.presenter"
+    },
+    "backend": "cef",
+    "output": {
+      "linux": "./dist/linux"
+    }
+  }
+}
